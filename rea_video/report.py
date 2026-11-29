@@ -163,7 +163,7 @@ def _head_md(b: dict) -> list[str]:
          T("- 判断置信度（按时长加权）{c:.0%}；判定方式：{by}；{vlm}", "- Confidence (duration-weighted) {c:.0%}; decided by: {by}; {vlm}",
            c=s["confidence"], by=_decided_by(b), vlm=s.get("vlm") or vlm_note(b["analysis"]["vlm"], b["analysis"].get("review")))]
     if s.get("production"):
-        L.append(T("- 复刻：{p}（方案见「复刻方案」）", "- Remake: {p} (see “Remake plan”)", p=footage_plan_text(s["production"])))
+        L.append(T("- 分镜提示词方案：{p}", "- Shot-prompt plan: {p}", p=footage_plan_text(s["production"])))
     qs = entities.open_questions(b)
     if qs:
         L.append(T("- ⚠️ 待确认 {n} 处，先看「不确定点」：{q}", "- ⚠️ {n} open questions, see “Open questions” first: {q}", n=len(qs),
@@ -499,7 +499,7 @@ def _shotlist_md(b: dict) -> list[str]:
                      CAMERA_ZH.get(r["features"].get("camera", "unknown"), "—"), picture or "—", remake])
     return ["", T("## 分镜表", "## Shot list")] + _table(
         ["#", T("时间", "Time"), T("时长", "Length"), T("底层画面", "Base picture"), T("素材来源", "Material"), T("叠加层", "Overlays"), T("运镜", "Camera"),
-         T("画面", "Picture"), T("复刻", "Remake")], rows)
+         T("画面", "Picture"), T("分镜提示词", "Shot prompt")], rows)
 
 
 def _questions_md(b: dict) -> list[str]:
@@ -543,10 +543,10 @@ def _shot_detail_md(r: dict) -> list[str]:
     rep = r["replication"]
     script = storyboard_script(r)
     if script.get("text"):
-        L.append(T("- 复刻：{n}", "- Remake: {n}", n=script["copy"]))
+        L.append(T("- 分镜提示词：{n}", "- Shot prompt: {n}", n=script["copy"]))
         L += ["", "```text", script["text"], "```"]
     else:
-        L.append(T("- 复刻：{n}", "- Remake: {n}", n=footage_plan_text(rep.get("note") or "")))
+        L.append(T("- 分镜提示词：{n}", "- Shot prompt: {n}", n=footage_plan_text(rep.get("note") or "")))
     if rep.get("capsule", {}).get("image_prompt"):
         L.append(T("  - 首帧图像提示词：{p}", "  - First-frame image prompt: {p}", p=rep["capsule"]["image_prompt"]))
     if rep.get("capsule", {}).get("prompt"):
